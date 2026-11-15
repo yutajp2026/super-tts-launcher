@@ -17,6 +17,8 @@
 # 試用
 [HF Space](https://yutajapan2026-tts-test.hf.space/)
 # インストール
+## Android
+[stl-android](https://github.com/yutajp2026/stl-android)
 ## Windows
 [Releases](https://github.com/yutajp2026/super-tts-launcher/releases)にインストーラを公開
 ## Linux
