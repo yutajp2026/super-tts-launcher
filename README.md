@@ -5,7 +5,7 @@
 # アプリの特徴
 
 - 生成スタイル
-  - 多種類の音声合成に対応: 現時点では[Gemini API](https://ai.google.dev/gemini-api/docs/speech-generation?hl=ja)、[ElevenAPI](https://elevenlabs.io/docs/eleven-api/quickstart)、[VOICEVOX Core](https://github.com/VOICEVOX/voicevox_core)に対応しています。タブで切り替えて利用できます。
+  - 多種類の音声合成に対応: 現時点では[Gemini API](https://ai.google.dev/gemini-api/docs/speech-generation?hl=ja)、[ElevenAPI](https://elevenlabs.io/docs/eleven-api/quickstart)、[VOICEVOX Core](https://github.com/VOICEVOX/voicevox_core)(Windows、Linuxのみ)に対応しています。タブで切り替えて利用できます。
   - 話者・スタイルを選択: 話者や、一部ではスタイルを選べます。
 
 - 生成音声(2026年11月14日以降のバージョン)
