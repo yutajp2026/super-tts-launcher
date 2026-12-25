@@ -6,6 +6,7 @@ import platform
 import gemini_tts
 import voicevox
 import elevenlabs_tts
+import fish_audio
 
 if os.path.exists('gemini_api_key.txt'):
     with open('gemini_api_key.txt', "r", encoding="utf-8") as f:
@@ -13,6 +14,9 @@ if os.path.exists('gemini_api_key.txt'):
 if os.path.exists('elevenlabs_api_key.txt'):
     with open('elevenlabs_api_key.txt', "r", encoding="utf-8") as f:
         elevenlabs_api_key = f.read()
+if os.path.exists('openrouter_api_key.txt'):
+    with open('openrouter_api_key.txt', "r", encoding="utf-8") as f:
+        openrouter_api_key = f.read()
 
 with gr.Blocks() as demo:
     with gr.Tab("Gemini"):
@@ -67,6 +71,14 @@ with gr.Blocks() as demo:
         audio_output = gr.Audio(label="生成音声", buttons=["download"])
         generate_button = gr.Button("Generate")
         generate_button.click(fn=elevenlabs_tts.tts, inputs=[prompt, api_key, voice_id], outputs=audio_output)
+    with gr.Tab("Fish Audio"):
+        gr.Markdown("# Fish Audio")
+        gr.Markdown("API Keyは[ここ](https://openrouter.ai/workspace-redirect/keys)から取得してください。")
+        prompt = gr.Textbox(label="prompt", placeholder="入力テキスト。")
+        api_key = gr.Textbox(label="API Key", placeholder="OpenRouter API Key", value=openrouter_api_key if os.path.exists('openrouter_api_key.txt') else "")
+        audio_output = gr.Audio(label="生成音声", buttons=["download"])
+        generate_button = gr.Button("Generate")
+        generate_button.click(fn=fish_audio.tts, inputs=[prompt, api_key], outputs=audio_output)
     with gr.Tab("Voicevox"):
         gr.Markdown("# Voicevox Core")
         if os.getenv("device") == "cuda":
@@ -85,6 +97,8 @@ with gr.Blocks() as demo:
                     os.remove('gemini_api_key.txt')
                 if os.path.exists('elevenlabs_api_key.txt'):
                     os.remove('elevenlabs_api_key.txt')
+                if os.path.exists('openrouter_api_key.txt'):
+                    os.remove('openrouter_api_key.txt')
             gr.Info("アプリケーション終了。タブは手動で閉じてください。")
             time.sleep(1)
             os._exit(0)
